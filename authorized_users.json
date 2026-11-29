@@ -1,0 +1,14 @@
+{
+    "authorized_users": [
+        {
+            "user_id": 5655995062,
+            "username": "example_user",
+            "name": "Example User"
+        },
+        {
+            "user_id": 5293958597,
+            "username": "another_user",
+            "name": "Another User"
+        }
+    ]
+}
