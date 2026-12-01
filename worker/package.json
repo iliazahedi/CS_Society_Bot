@@ -1,0 +1,21 @@
+{
+  "name": "cs-society-bot-worker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "CS Society Bot on Cloudflare Workers (free plan)",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test test/*.test.ts",
+    "bench": "node test/bench.ts",
+    "setup": "bash setup.sh"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261129.1",
+    "@types/node": "^26.6.11",
+    "typescript": "^5.8.0",
+    "wrangler": "^4.20.0"
+  }
+}

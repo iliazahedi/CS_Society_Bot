@@ -1,0 +1,41 @@
+# ============================================================
+# CS Society Bot — Cloudflare Worker (پلن رایگان)
+# قبل از deploy: setup.sh را اجرا کنید تا database_id و kv id
+# به‌صورت خودکار جایگزین REPLACE_ME شوند.
+# ============================================================
+
+name = "cs-society-bot"
+main = "src/index.ts"
+compatibility_date = "2026-11-01"
+
+# ---------- متغیرهای عمومی (قابل ویرایش) ----------
+[vars]
+# شناسه‌های عددی ادمین‌ها، جداشده با کاما
+ADMIN_IDS = "REPLACE_ME"
+# شناسه عددی ادمین اصلی (تأییدکننده نهایی) — باید داخل ADMIN_IDS باشد
+OWNER_ID = "REPLACE_ME"
+# کانال مقصد: @username یا -100...
+CHANNEL = "@REPLACE_ME"
+
+# ---------- رمزها (با wrangler secret put تنظیم می‌شوند) ----------
+# BOT_TOKEN      → توکن ربات تلگرام
+# WEBHOOK_SECRET → رمز هدر webhook (یک رشته تصادفی بلند)
+# SETUP_TOKEN    → رمز یک‌بار مسیر /__setup
+
+# ---------- پایگاه داده D1 ----------
+[[d1_databases]]
+binding = "DB"
+database_name = "cs-society-bot"
+database_id = "REPLACE_ME"
+
+# ---------- فضای KV (کاربران مجاز + قفل جمع‌آوری) ----------
+[[kv_namespaces]]
+binding = "AUTH"
+id = "REPLACE_ME"
+
+# ---------- زمان‌بند: هر ۱۰ دقیقه یک منبع (چرخشی) ----------
+[triggers]
+crons = ["*/10 * * * *"]
+
+[observability]
+enabled = true
