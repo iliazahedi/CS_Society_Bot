@@ -1,0 +1,22 @@
+# حریم خصوصی و داده‌های محلی — هرگز کامیت نشوند
+.env
+data/
+authorized_users.json
+*.sqlite3
+*_backup_*.py
+*_backup_*.sqlite3
+
+# پایتون
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# IDE
+.idea/
+
+# Cloudflare Worker
+worker/node_modules/
+worker/.wrangler/
+worker/.dev.vars
+worker/*.log

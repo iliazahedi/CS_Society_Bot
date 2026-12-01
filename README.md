@@ -116,6 +116,24 @@
 
 ---
 
+## ☁️ استقرار رایگان روی Cloudflare (بدون سرور)
+
+نسخه کامل پورت‌شده ربات روی **Cloudflare Workers پلن رایگان ($0)** در پوشه
+[`worker/`](worker/) قرار دارد — همان دستورات، همان جریان تأیید، بدون نیاز به
+سرور و بدون کارت اعتباری:
+
+```bash
+cd worker
+npm install
+bash setup.sh          # ساخت D1 + KV و اعمال schema
+# ویرایش [vars] در wrangler.toml و ثبت secrets — جزئیات: worker/README.md
+npm run deploy
+```
+
+راهنمای کامل گام‌به‌گام: **[`worker/README.md`](worker/README.md)**
+
+---
+
 ## 🚀 نصب و اجرا
 
 **پیش‌نیاز:** Python نسخه ۳.۱۰ یا بالاتر
